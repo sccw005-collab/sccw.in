@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Sahani Civil Construction Works | Trusted Since 1986</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: linear-gradient(145deg, #1a3f35 0%, #0b2b26 100%);
+      color: #f0e6d2;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER */
+    .top-bar {
+      background: linear-gradient(145deg, #1e4a3d, #0b2b26);
+      color: white;
+      padding: 12px 0;
+      border-bottom: 3px solid #c9a53b;
+    }
+
+    .top-bar .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-img {
+      height: 70px;
+      width: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      border: 2px solid #c9a53b;
+      background: #0b2b26;
+    }
+
+    .brand-text h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: white;
+      text-shadow: 2px 2px 0 #0b2b26;
+    }
+
+    .brand-text .since {
+      font-size: 1rem;
+      color: #f3d27c;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #c9a53b;
+      color: #0b2b26;
+      padding: 10px 22px;
+      border-radius: 40px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #0b2b26;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 14px rgba(0,0,0,0.3);
+      filter: brightness(1.05);
+    }
+
+    /* Hero */
+    .hero-mini {
+      background: linear-gradient(rgba(11,43,38,0.88), rgba(11,43,38,0.94)), 
+                  url('https://images.pexels.com/photos/1216589/pexels-photo-1216589.jpeg?auto=compress&cs=tinysrgb&w=1200');
+      background-size: cover;
+      background-position: center 30%;
+      color: white;
+      padding: 40px 0 36px;
+      border-bottom: 2px solid #c9a53b;
+    }
+
+    .tagline {
+      font-size: 1.9rem;
+      font-weight: 600;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .tagline span {
+      color: #f3d27c;
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+      color: #f3d27c;
+      border-left: 8px solid #c9a53b;
+      padding-left: 24px;
+      text-shadow: 2px 2px 0 #0b2b26;
+    }
+
+    /* Cards */
+    .about-content, .assoc-card, .client-card, .service-card, .project-item, .rate-card, .ref-card, .gallery-item {
+      background: linear-gradient(145deg, #1e4a3d, #0b2b26);
+      border: 1px solid #c9a53b;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+    }
+
+    .client-card.mnc {
+      background: linear-gradient(145deg, #2a5a4a, #1a3f35);
+    }
+
+    .badge {
+      background: linear-gradient(145deg, #0b2b26, #1e4a3d);
+      color: #f3d27c;
+      border: 1px solid #c9a53b;
+    }
+
+    .call-link {
+      background-color: #c9a53b;
+      color: #0b2b26;
+    }
+
+    /* Grid layouts */
+    .clients-grid, .services-grid, .projects-grid, .associations-grid, .rates-grid, .ref-grid, .gallery-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .clients-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .services-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .projects-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .associations-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .rates-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .ref-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    /* Ref card & gallery item */
+    .ref-card {
+      border-radius: 20px;
+      padding: 24px 22px;
+    }
+    .gallery-item {
+      border-radius: 20px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    .ref-card h3 {
+      font-size: 1.5rem;
+      color: #f3d27c;
+      margin-bottom: 16px;
+      border-bottom: 1px dashed #c9a53b;
+      padding-bottom: 8px;
+    }
+    .ref-card ul {
+      list-style: none;
+    }
+    .ref-card li {
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(201,165,59,0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ref-card li i {
+      color: #c9a53b;
+      width: 20px;
+    }
+
+    footer {
+      background: linear-gradient(145deg, #1e4a3d, #0b2b26);
+      color: #ddd2b0;
+      padding: 36px 0;
+      margin-top: 20px;
+      border-top: 4px solid #c9a53b;
+    }
+
+    .footer-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left .brand-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #f3d27c;
+    }
+
+    .footer-right a {
+      color: #f3dfa8;
+      margin-left: 28px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 780px) {
+      .top-bar .container { flex-direction: column; gap: 16px; }
+      .brand { flex-direction: column; text-align: center; }
+      .brand-text h1 { font-size: 1.6rem; }
+      .action-buttons { justify-content: center; }
+      .tagline { font-size: 1.4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .section-title { font-size: 1.8rem; }
+    }
+
+    a[href="#"] { cursor: pointer; }
+    p, li { color: #e0d6b0; }
+    strong { color: #f3d27c; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="top-bar">
+  <div class="container">
+    <div class="brand">
+      <img src="https://i.ibb.co/S4dTRpBh/Chat-GPT-Image-Apr-20-2026-11-12-04-PM.png" alt="Sahani Civil Construction Works" class="logo-img">
+      <div class="brand-text">
+        <h1>Sahani Civil Construction Works</h1>
+        <div class="since">Building Trust, Delivering Quality Since 1986</div>
+      </div>
+    </div>
+    <div class="action-buttons">
+      <a href="tel:+918169990522" class="btn"><i class="fas fa-phone-alt"></i> +91 8169990522</a>
+      <a href="https://wa.me/918169990522" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> +91 8169990522</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero -->
+<div class="hero-mini">
+  <div class="container">
+    <div class="tagline">
+      <span>✦</span> 55+ Years of Excellence <span>✦</span><br>
+      RCC · Waterproofing · Interiors · Industrial
+    </div>
+  </div>
+</div>
+
+<main>
+  <!-- About Us -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">About Us</h2>
+      <div class="about-content" style="padding:36px 40px; border-radius:24px;">
+        <p class="about-text" style="font-size:1.18rem;">
+          <strong>With over 55+ years of experience</strong>, Sahani Civil Construction Works has successfully executed projects for leading multinational companies and corporate clients across Mumbai & Navi Mumbai. Our expertise includes RCC construction, interior renovations, waterproofing, waterproofing membrane, concrete works, and more. We have a team of experienced professionals who are committed to delivering high-quality work on time and within budget.<br><br>
+          Trusted by reputed organizations, we continue to build long-term relationships through reliability and performance.
+        </p>
+        <a href="#" class="learn-more" style="color:#f3d27c; border-bottom:3px solid #c9a53b;">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By / Clients Section -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Trusted By Leading Organizations</h2>
+      <p style="font-size:1.2rem; margin-bottom:24px;">Proud to have served multinational corporations and esteemed Indian enterprises</p>
+      <div class="clients-grid">
+        <div class="client-card mnc"><i class="fab fa-google"></i> Google</div>
+        <div class="client-card mnc"><i class="fab fa-amazon"></i> Amazon</div>
+        <div class="client-card mnc"><i class="fas fa-database"></i> Oracle</div>
+        <div class="client-card"><i class="fas fa-newspaper"></i> Times of India</div>
+        <div class="client-card"><i class="fas fa-building"></i> Tata Reality</div>
+        <div class="client-card"><i class="fas fa-industry"></i> Voltas</div>
+        <div class="client-card"><i class="fas fa-tools"></i> Unipatch Rubber Ltd</div>
+        <div class="client-card"><i class="fas fa-chart-line"></i> Vakrangee Ltd</div>
+        <div class="client-card"><i class="fas fa-dumbbell"></i> Bombay Gymkhana</div>
+        <div class="client-card"><i class="fas fa-hard-hat"></i> Repsindia</div>
+        <div class="client-card"><i class="fas fa-flask"></i> Scantech Pvt Ltd</div>
+      </div>
+      <p style="margin-top:24px; font-style:italic; color:#c9a53b;"><i class="fas fa-check-circle"></i> Trusted by MNCs: Google, Amazon, Oracle and many more</p>
+    </div>
+  </section>
+
+  <!-- Top Projects & Major Associations -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Top Projects & Major Associations</h2>
+      <div class="associations-grid">
+        <div class="assoc-card" style="padding:32px 24px; text-align:center;">
+          <h3><i class="fas fa-city"></i> Urban Development</h3>
+          <p style="margin-bottom:20px;">Large-scale residential & commercial township projects</p>
+          <div class="partner-badges" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+            <span class="badge"><i class="fas fa-building"></i> L&T</span>
+            <span class="badge"><i class="fas fa-home"></i> Lodha</span>
+            <span class="badge"><i class="fas fa-landmark"></i> MMRDA</span>
+          </div>
+        </div>
+        <div class="assoc-card" style="padding:32px 24px; text-align:center;">
+          <h3><i class="fas fa-road"></i> Infrastructure Development</h3>
+          <p style="margin-bottom:20px;">Bridges, roads, industrial corridors & public utilities</p>
+          <div class="partner-badges" style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+            <span class="badge"><i class="fas fa-hard-hat"></i> L&T</span>
+            <span class="badge"><i class="fas fa-building"></i> Tata Reality</span>
+            <span class="badge"><i class="fas fa-train"></i> MMRDA</span>
+          </div>
+        </div>
+      </div>
+      <p style="margin-top:30px; text-align:center; font-size:1.1rem; color:#f3d27c; font-weight:600;">
+        <i class="fas fa-handshake" style="color:#c9a53b;"></i> Proudly associated with L&T, Tata Reality, Lodha Group & MMRDA on prestigious projects
+      </p>
+    </div>
+  </section>
+
+  <!-- Our Services -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-hard-hat" style="font-size:2.6rem; color:#c9a53b;"></i> RCC Construction</div>
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-paint-roller" style="font-size:2.6rem; color:#c9a53b;"></i> Renovation</div>
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-water" style="font-size:2.6rem; color:#c9a53b;"></i> Waterproofing</div>
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-couch" style="font-size:2.6rem; color:#c9a53b;"></i> Interior Execution</div>
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-wrench" style="font-size:2.6rem; color:#c9a53b;"></i> Plumbing</div>
+        <div class="service-card" style="padding:28px 16px; text-align:center;"><i class="fas fa-bolt" style="font-size:2.6rem; color:#c9a53b;"></i> Electrical</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CPWD Plinth Area Rates 2020 (Mumbai Reference) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-chart-line" style="margin-right:12px;"></i>CPWD Plinth Area Rates 2020 (Base: 01.04.2020) - Mumbai Region</h2>
+      <p style="margin-bottom:24px; font-size:1.1rem;">Standard rates as per Central Public Works Department, Government of India, applicable for Mumbai & Navi Mumbai.</p>
+      <div class="rates-grid">
+        <div class="rate-card" style="padding:24px 22px; border-radius:20px;">
+          <h3 style="color:#f3d27c;"><i class="fas fa-building"></i> RCC Framed (Upto 6 Storeys)</h3>
+          <table style="width:100%; color:#e0d6b0;">
+            <tr><td>Offices / Colleges</td><td style="text-align:right;">₹25,800 / sqm</td></tr>
+            <tr><td>Hospitals</td><td style="text-align:right;">₹27,100 / sqm</td></tr>
+            <tr><td>Schools</td><td style="text-align:right;">₹20,700 / sqm</td></tr>
+            <tr><td>Residential Quarters</td><td style="text-align:right;">₹19,700 / sqm</td></tr>
+          </table>
+          <p style="margin-top:15px;"><i class="fas fa-arrow-up"></i> Extra per additional storey: ₹100 – ₹600 / sqm</p>
+        </div>
+        <div class="rate-card" style="padding:24px 22px; border-radius:20px;">
+          <h3 style="color:#f3d27c;"><i class="fas fa-layer-group"></i> Composite Structure</h3>
+          <table style="width:100%; color:#e0d6b0;">
+            <tr><td>Offices / Colleges</td><td style="text-align:right;">₹21,900 / sqm</td></tr>
+            <tr><td>Hospitals</td><td style="text-align:right;">₹23,000 / sqm</td></tr>
+            <tr><td>Schools</td><td style="text-align:right;">₹17,800 / sqm</td></tr>
+            <tr><td>Residential Quarters</td><td style="text-align:right;">₹16,800 / sqm</td></tr>
+          </table>
+        </div>
+        <div class="rate-card" style="padding:24px 22px; border-radius:20px;">
+          <h3 style="color:#f3d27c;"><i class="fas fa-plus-circle"></i> Basement & Extras</h3>
+          <table style="width:100%; color:#e0d6b0;">
+            <tr><td>Basement Floor</td><td style="text-align:right;">₹31,000 / sqm</td></tr>
+            <tr><td>Extra floor height (per 0.3m)</td><td style="text-align:right;">₹350 / sqm</td></tr>
+            <tr><td>Higher plinth (per 0.3m)</td><td style="text-align:right;">₹350 / sqm</td></tr>
+            <tr><td>Deeper foundation (per 0.3m)</td><td style="text-align:right;">₹200 / sqm</td></tr>
+            <tr><td>Raft foundation</td><td style="text-align:right;">₹10,000 / sqm</td></tr>
+            <tr><td>Pile foundation</td><td style="text-align:right;">₹16,000 / sqm</td></tr>
+          </table>
+        </div>
+      </div>
+      <p style="margin-top:20px; font-style:italic; color:#c9a53b;"><i class="fas fa-check-circle"></i> Rates inclusive of GST, earthquake provisions & basic finishes.</p>
+    </div>
+  </section>
+
+  <!-- Technical References & Rate Schedules (Mumbai context) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-book-open"></i> Technical References & Rate Schedules - Mumbai & CPWD</h2>
+      <div class="ref-grid">
+        <!-- Mumbai Schedule of Rates 2018 (adapted from CPWD DSR) -->
+        <div class="ref-card">
+          <h3><i class="fas fa-rupee-sign"></i> CPWD DSR 2018 (Mumbai Applicable)</h3>
+          <ul>
+            <li><i class="fas fa-hard-hat"></i> Earthwork excavation: ₹181.85 / cum</li>
+            <li><i class="fas fa-cube"></i> RCC M25 (upto plinth): ₹7,997 / cum</li>
+            <li><i class="fas fa-border-all"></i> Brickwork (1:6): ₹6,157 / cum</li>
+            <li><i class="fas fa-paint-bucket"></i> Plaster 12mm (1:6): ₹106 / 10 sqm</li>
+            <li><i class="fas fa-door-open"></i> Flush door shutter 35mm: ₹3,024 / sqm</li>
+          </ul>
+          <p style="margin-top:15px; font-size:0.9rem;">Based on CPWD DSR 2018 Vol.1 (rates adjusted for Mumbai market)</p>
+        </div>
+        <!-- IS 1200 Method of Measurement -->
+        <div class="ref-card">
+          <h3><i class="fas fa-ruler-combined"></i> IS 1200 Method of Measurement</h3>
+          <ul>
+            <li><i class="fas fa-check"></i> All work measured net in decimal system</li>
+            <li><i class="fas fa-check"></i> Dimensions to nearest 0.01 m</li>
+            <li><i class="fas fa-check"></i> Areas to 0.01 m², volumes to 0.01 m³</li>
+            <li><i class="fas fa-check"></i> No deduction for openings ≤0.1 m²</li>
+            <li><i class="fas fa-check"></i> Formwork measured separately</li>
+          </ul>
+          <p style="margin-top:15px; font-size:0.9rem;">As per BIS SP 27 (IS 1200)</p>
+        </div>
+        <!-- Analysis of Rates & BoQ -->
+        <div class="ref-card">
+          <h3><i class="fas fa-calculator"></i> Analysis of Rates & BoQ</h3>
+          <ul>
+            <li><i class="fas fa-truck"></i> Prime Cost = Material + Labour + Plant</li>
+            <li><i class="fas fa-chart-pie"></i> Overheads & Profit @ 10%</li>
+            <li><i class="fas fa-list"></i> Bill of Quantities grouped by trades</li>
+            <li><i class="fas fa-file-invoice"></i> Earthwork, Concrete, RCC, Brickwork, Finishes</li>
+            <li><i class="fas fa-check-double"></i> Standard outputs from NBO / CPWD</li>
+          </ul>
+          <p style="margin-top:15px; font-size:0.9rem;">Based on Unit-2, NBO Analysis of Rates</p>
+        </div>
+        <!-- Construction Measurements -->
+        <div class="ref-card">
+          <h3><i class="fas fa-drafting-compass"></i> Construction Measurements</h3>
+          <ul>
+            <li><i class="fas fa-arrows-alt-h"></i> Length: metre, foot (1m = 3.28 ft)</li>
+            <li><i class="fas fa-square"></i> Area: Rectangle = L×B, Circle = πr²</li>
+            <li><i class="fas fa-cubes"></i> Volume: Cuboid = L×B×H, Cylinder = πr²h</li>
+            <li><i class="fas fa-percent"></i> Slope % = (Vertical / Horizontal)×100</li>
+            <li><i class="fas fa-weight-hanging"></i> Density = Mass / Volume (kg/m³)</li>
+          </ul>
+          <p style="margin-top:15px; font-size:0.9rem;">Training Module for Barefoot Technicians</p>
+        </div>
+      </div>
+      <p style="margin-top:30px; text-align:center; color:#c9a53b;"><i class="fas fa-check-circle"></i> Our estimates and measurements strictly follow CPWD, IS 1200, and Mumbai industry best practices.</p>
+    </div>
+  </section>
+
+  <!-- NEW: Project Reference Images Gallery (more relevant images) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title"><i class="fas fa-images"></i> Project Reference Images</h2>
+      <p style="margin-bottom:24px; font-size:1.1rem;">A glimpse of our recent works across Mumbai & Navi Mumbai</p>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/260689/pexels-photo-260689.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Modern office interior"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=600" alt="RCC framework"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Interior fit-out"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Industrial facility"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Waterproofing application"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Luxury interior"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/209251/pexels-photo-209251.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Heavy machinery"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/416320/pexels-photo-416320.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Corporate office"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Projects (detailed cards) -->
+  <section>
+    <div class="container">
+      <h2 class="section-title">Recent Projects</h2>
+      <div class="projects-grid">
+        <!-- 1. Corporate Office Renovation - modern office -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/260689/pexels-photo-260689.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Corporate Office Renovation - Mumbai</h3>
+            <p>Turnkey interior renovation & modular fit-out services for office spaces in Mumbai.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 2. Commercial RCC Structure - updated image showing rebar/concrete -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Commercial RCC Structure</h3>
+            <p>Eccentric slab with reinforced steel mesh system.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 3. Interior Fit-Out Work - updated with a detailed interior renovation shot -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Interior Fit-Out Work</h3>
+            <p>Completed premium office renovation & fit-out services.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 4. Industrial Civil Work - relevant industrial site -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Industrial Civil Work</h3>
+            <p>Cultivation and finishing work to complete, electric wiring, and electrical works.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 5. Corporate Office Renovation - duplicate with another modern office -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/416320/pexels-photo-416320.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Corporate Office Renovation - Mumbai</h3>
+            <p>Turnkey fit-out and renovation services for offices in Mumbai.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 6. Waterproofing & Renovating - updated waterproofing application -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Waterproofing & Renovating</h3>
+            <p>Complete terrace waterproofing and concrete repairs for residential and commercial buildings.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 7. Interior Fit-Out Work - luxury interior -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Interior Fit-Out Work</h3>
+            <p>Mumbai premium decoration work including painting, decorating, and fitting furniture.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+        <!-- 8. Industrial Civil Work - Navi Mumbai - heavy machinery/construction -->
+        <div class="project-item">
+          <div class="project-img" style="background-image:url('https://images.pexels.com/photos/209251/pexels-photo-209251.jpeg?auto=compress&cs=tinysrgb&w=600'); height:200px;"></div>
+          <div class="project-info" style="padding:24px 20px;">
+            <h3>Industrial Civil Work - Navi Mumbai</h3>
+            <p>Cultivation and finishing work to complete, electric wiring, and electrical works.</p>
+            <a href="tel:+918169990522" class="call-link"><i class="fas fa-phone-alt"></i> Call Now: +91 8169990522</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-flex">
+    <div class="footer-left">
+      <div class="brand-name">Sahani Civil Construction Works</div>
+      <div>© 2025 · Trusted since 1986 · Mumbai, Navi Mumbai</div>
+      <div style="margin-top:12px; color:#f3dfa8;">
+        <i class="fas fa-phone"></i> +91 8169990522 &nbsp;|&nbsp; 
+        <i class="fas fa-envelope"></i> mail@sccw.in &nbsp;|&nbsp; 
+        <i class="fas fa-globe"></i> www.sccw.in
+      </div>
+    </div>
+    <div class="footer-right">
+      <a href="tel:+918169990522"><i class="fas fa-phone"></i> Call</a>
+      <a href="https://wa.me/918169990522" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="mailto:mail@sccw.in"><i class="fas fa-envelope"></i> Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', (e) => e.preventDefault());
+    });
+  })();
+</script>
+</body>
+</html>
